@@ -1,0 +1,30 @@
+$ python3 devoge.py tests/base.toml tests/local.toml
+tests/local.toml: changes server.port
+title = "app"
+
+[server]
+port = 8080
+hosts = ["a", "b"]
+
+[server.tls]
+on = false
+cert = "x.pem"
+
+[[user]]
+name = "ana"
+
+["odd key"]
+since = 2026-01-02
+exit 0
+$ python3 devoge.py --strict tests/base.toml tests/local.toml
+tests/local.toml: changes server.port
+exit 1
+$ python3 devoge.py tests/base.toml tests/broken.toml
+tests/broken.toml: Invalid value (at line 1, column 8)
+exit 2
+$ python3 devoge.py tests/type_a.toml tests/type_b.toml
+tests/type_b.toml: changes on
+tests/type_b.toml: changes sizes
+on = 1
+sizes = [1, 2.0]
+exit 0

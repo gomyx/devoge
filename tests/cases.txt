@@ -1,0 +1,4 @@
+python3 devoge.py tests/base.toml tests/local.toml
+python3 devoge.py --strict tests/base.toml tests/local.toml
+python3 devoge.py tests/base.toml tests/broken.toml
+python3 devoge.py tests/type_a.toml tests/type_b.toml

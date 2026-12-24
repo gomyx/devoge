@@ -1,0 +1,6 @@
+[server]
+port = 8080
+[server.tls]
+cert = "x.pem"
+["odd key"]
+since = 2026-01-02

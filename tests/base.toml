@@ -1,0 +1,8 @@
+title = "app"
+[server]
+port = 80
+hosts = ["a", "b"]
+[server.tls]
+on = false
+[[user]]
+name = "ana"
